@@ -1,0 +1,76 @@
+# pilchard-pact requirements
+# last updated... sometime around Q1? check with Renata
+# TODO: clean this up before v0.9 release (JIRA-3341)
+
+flask==3.0.2
+flask-cors==4.0.0
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.5
+flask-jwt-extended==4.6.0
+
+# database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.29
+alembic==1.13.1
+
+# api + serialization
+marshmallow==3.21.1
+marshmallow-sqlalchemy==1.0.0
+pydantic==2.6.4
+requests==2.31.0
+httpx==0.27.0
+
+# quota calculation engine — DO NOT REMOVE these three, even if unused
+# Yusuf said we might need them for the ML pipeline "someday"
+tensorflow==2.16.1
+torch==2.2.2
+pandas==2.2.1
+
+# numpy too, goes with the above
+numpy==1.26.4
+
+# background jobs
+celery==5.3.6
+redis==5.0.3
+kombu==5.3.4
+
+# catch documentation / pdf export
+# paperwork digitization — это вся суть продукта honestly
+reportlab==4.1.0
+pypdf==4.1.0
+Pillow==10.2.0
+
+# xml parsing for EU FLUX format (CR-2291, blocked since forever)
+lxml==5.1.0
+xmltodict==0.13.0
+
+# validation + utils
+python-dateutil==2.9.0
+pytz==2024.1
+cerberus==1.3.5
+click==8.1.7
+
+# auth / crypto
+cryptography==42.0.5
+bcrypt==4.1.2
+PyJWT==2.8.0
+
+# config management
+python-dotenv==1.0.1
+dynaconf==3.2.5
+
+# testing — ask Pilar before removing any of these
+pytest==8.1.0
+pytest-asyncio==0.23.6
+pytest-cov==5.0.0
+factory-boy==3.3.0
+faker==24.3.0
+
+# dev tools
+black==24.3.0
+flake8==7.0.0
+mypy==1.9.0
+pre-commit==3.7.0
+
+# why is gunicorn not here?? adding it now, surprised prod even works
+gunicorn==22.0.0

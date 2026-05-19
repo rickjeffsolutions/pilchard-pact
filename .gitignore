@@ -1,0 +1,145 @@
+# pilchard-pact .gitignore
+# started this properly after the incident with the sardine_config_REAL.env getting pushed
+# ludo will never let me forget it. never.
+
+# --- secrets & env ---
+.env
+.env.*
+*.env
+!.env.example
+config/secrets.yml
+config/credentials.yml
+secrets/
+*_credentials.json
+*_secret*
+*_REAL*
+service_account*.json
+
+# specificaly the file fatima keeps sending with prod keys in the name
+prod_keys*.txt
+keys_DO_NOT_COMMIT*
+DONT_PUSH_THIS*
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+wheels/
+*.whl
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- node (the frontend quota dashboard thing) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+dist/
+.next/
+.nuxt/
+
+# --- databases & exports ---
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+catch_data_export*.csv
+quota_dump*.json
+
+# TODO: should we gitignore *.csv entirely? ask Renata, she keeps committing raw haul data
+# CR-2291 — figure out large file policy before next season
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+nohup.out
+
+# --- terraform / infra ---
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraformrc
+override.tf
+override.tf.json
+
+# --- certificates / SSH keys that shouldn't be here but sometimes are ---
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+known_hosts
+
+# --- test artifacts ---
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+.tox/
+*.cover
+.hypothesis/
+
+# --- uncle Giorgos scan situation ---
+# he emailed me a scan of his notebook from 2019 with hand-drawn quota allocation tables
+# said "maybe useful for the algorithm". it is not useful. it is a 47mb jpeg of a spiral notebook.
+scan_from_giorgos*
+notebook_scan*
+quota_tables_photo*
+*.heic
+# actually keeping this general because my aunt did the same thing last month. περισσότερα σκαναρίσματα δεν χρειάζομαι
+IMG_*.jpg
+IMG_*.jpeg
+IMG_*.png
+scan_*.pdf
+
+# --- misc junk ---
+*.tmp
+*.bak
+*.orig
+tmp/
+temp/
+scratch/
+# don't ask why this folder exists
+experimental_v2_FINAL/
+experimental_v2_FINAL_really/
+old_code_backup_march/
+
+# --- docker ---
+docker-compose.override.yml
+
+# --- generated quota docs, catch certificates ---
+generated/
+output/catch_certs/
+# keeping templates in but not the filled ones, obviously
+!templates/
